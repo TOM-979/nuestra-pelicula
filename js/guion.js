@@ -1,7 +1,7 @@
 /* GUION: todos los textos y archivos de la película. Edita aquí, no en pelicula.js. */
 window.GUION = {
   // Desde qué día se cuentan los "días de rodaje" (año, mes 0-11, día).
-  estreno: [2025, 11, 1],
+  estreno: [2025, 9, 11],
 
   // Parte 2: el corto de plastilina. Cada acto anima sus fotos como stop motion.
   plastilina: [
@@ -31,7 +31,7 @@ window.GUION = {
   ],
 
   chat: [
-    { de: "tom", texto: "(mi primer mensaje)", nota: "Enviado. Ni siquiera visto." },
+    { de: "tom", texto: "Que tal Luciana?", nota: "Enviado. Ni siquiera visto." },
     { tarjeta: "Tres semanas después" },
     { de: "ella", texto: "Holaaa" },
     { de: "ella", texto: "Por fin pude entrar a mi ig" },
