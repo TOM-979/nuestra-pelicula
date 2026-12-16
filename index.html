@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0c0a0a">
+  <title>Peque, la película</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236e1620'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23f3ead8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Big+Shoulders+Display:wght@600;800;900&family=Caveat:wght@700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pelicula.css">
+</head>
+<body class="cerrado">
+
+  <!-- Taquilla, telón y cuenta regresiva -->
+  <div id="entrada" role="dialog" aria-modal="true" aria-labelledby="boleto-titulo">
+    <div class="telon izq" aria-hidden="true"></div>
+    <div class="telon der" aria-hidden="true"></div>
+    <div class="boleto" id="boleto">
+      <div class="boleto-cuerpo">
+        <p class="boleto-cine">Cine Peque, función privada</p>
+        <h2 id="boleto-titulo">Nuestra película</h2>
+        <dl>
+          <div><dt>Sala</dt><dd>1</dd></div>
+          <div><dt>Butaca</dt><dd>Luciana</dd></div>
+          <div><dt>Precio</dt><dd>un beso</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="boleto-talon" id="cortar">Cortar la entrada</button>
+    </div>
+    <div id="cuenta" hidden>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" class="aro"/>
+        <circle cx="100" cy="100" r="46" class="barrido" id="barrido"/>
+        <path d="M100 0V200M0 100H200" class="cruz"/>
+      </svg>
+      <p id="numero" aria-live="polite">15</p>
+      <button type="button" id="saltar">Saltar</button>
+    </div>
+  </div>
+
+  <div id="avance" aria-hidden="true"><span></span></div>
+  <button type="button" id="sonido" aria-pressed="false" hidden>Música</button>
+
+  <main>
+    <!-- 1. Título: la cámara entra por las letras -->
+    <section class="escena portada" id="portada">
+      <div class="fijo">
+        <img class="portada-foto" fetchpriority="high" src="media/fotos/f09.jpg" alt="Nuestras manos formando un corazón frente a un árbol, de noche">
+        <svg class="portada-mascara" id="mascara" aria-hidden="true">
+          <defs>
+            <mask id="hueco">
+              <rect width="100%" height="100%" fill="#fff"/>
+              <g id="zoom"><text id="palabra" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#000">PEQUE</text></g>
+            </mask>
+          </defs>
+          <rect width="100%" height="100%" fill="#0c0a0a" mask="url(#hueco)"/>
+        </svg>
+        <div class="marquesina" id="marquesina">
+          <h1 class="solo-lectores">Peque, la película</h1>
+          <p class="arriba">Tom presenta</p>
+          <p class="abajo">Protagonizada por Luciana</p>
+          <p class="pista">Desliza para empezar</p>
+        </div>
+        <p class="hechos" id="hechos">Basada en hechos reales.</p>
+      </div>
+    </section>
+
+    <!-- 2. El mensaje -->
+    <section class="escena mensaje" id="mensaje">
+      <div class="fijo">
+        <h2>Interior. Instagram. De noche.</h2>
+        <div class="chat-ventana"><ol class="chat" id="chat"></ol></div>
+        <div class="tarjeta-tiempo" id="tarjeta" aria-hidden="true"><p></p></div>
+      </div>
+    </section>
+
+    <!-- 3. La toma que se abre -->
+    <section class="escena toma" id="toma">
+      <div class="fijo">
+        <h2 class="toma-titulo" id="toma-titulo">La escena que no se repite</h2>
+        <figure class="toma-marco" id="marco">
+          <img class="toma-fondo" src="media/fotos/f29.jpg" alt="">
+          <img id="toma-foto" src="media/fotos/f29.jpg" alt="Los dos besándonos, de noche">
+        </figure>
+        <p class="subtitulo" id="subtitulo"></p>
+      </div>
+    </section>
+
+    <!-- 4. El carrete -->
+    <section class="escena carrete" id="carrete">
+      <div class="fijo">
+        <h2>Escenas que guardé</h2>
+        <div class="pelicula-ventana">
+          <ul class="pelicula" id="tira"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parte 2: el corto de plastilina -->
+    <section class="escena plastilina" id="plastilina" aria-labelledby="plasti-t">
+      <div class="fijo" id="actos">
+        <div class="acto portada-corto activo">
+          <p>Antes de seguir, un cortometraje</p>
+          <h2 id="plasti-t">Hecho de plastilina</h2>
+          <p>Amasado y actuado por nosotros</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parte 3: postales -->
+    <section class="escena postales" id="postales" aria-labelledby="postales-t">
+      <div class="fijo">
+        <h2 id="postales-t">Postales de nuestros paseos</h2>
+        <ul class="mesa" id="mesa"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Llamadas -->
+    <section class="escena llamadas" id="llamadas">
+      <div class="fijo">
+        <h2>Mientras tanto, a distancia</h2>
+        <p class="reloj" id="reloj">0:00:00</p>
+        <p class="reloj-nota" id="reloj-nota">Llamada en curso con Lu&lt;3</p>
+        <div class="capturas" id="capturas"></div>
+      </div>
+    </section>
+
+    <section class="detras" id="detras" aria-labelledby="detras-t">
+      <h2 id="detras-t">Detrás de cámaras</h2>
+      <div class="cinta" id="cinta-a"></div>
+      <div class="cinta" id="cinta-b"></div>
+    </section>
+
+    <!-- 6. Videos -->
+    <section class="sala" id="sala" aria-labelledby="sala-t">
+      <h2 id="sala-t">Las tomas que no borré</h2>
+      <div class="pantalla entra" id="pantalla">
+        <img class="pantalla-fondo" id="pantalla-fondo" src="media/video/v1.jpg" alt="">
+        <video id="video" playsinline preload="none"></video>
+        <button type="button" class="ver" id="ver"></button>
+      </div>
+      <div class="pie-toma" aria-live="polite">
+        <h3 id="toma-nombre"></h3>
+        <p id="toma-nota"></p>
+      </div>
+      <div class="tira entra" id="selector" role="group" aria-label="Elegir toma"></div>
+    </section>
+
+    <!-- 7. Créditos -->
+    <section class="escena creditos" id="creditos">
+      <div class="fijo">
+        <div class="rollo" id="rollo">
+          <h2>Reparto</h2>
+          <dl id="lista-creditos"></dl>
+          <p class="aviso">Ningún sentimiento fue fingido durante el rodaje.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Próximos estrenos -->
+    <section class="estrenos" id="estrenos" aria-labelledby="estrenos-t">
+      <h2 id="estrenos-t">Próximos estrenos</h2>
+      <p class="intro">Toca un afiche para apartar nuestras butacas.</p>
+      <div class="afiches" id="afiches"></div>
+      <p class="dias entra"><strong id="dias">0</strong> días de rodaje <span id="horas"></span></p>
+    </section>
+
+    <!-- 9. Fin -->
+    <section class="escena fin" id="fin">
+      <div class="fijo">
+        <svg class="lirio" id="lirio" viewBox="0 0 300 380" role="img" aria-label="Un lirio amarillo que se dibuja solo">
+          <path class="tallo" pathLength="1" d="M150 378C152 320 138 270 150 196"/>
+          <path class="hoja" pathLength="1" d="M148 330C108 316 86 286 82 246C114 262 140 288 148 330"/>
+          <path class="hoja" pathLength="1" d="M149 296C188 286 214 260 222 222C190 234 160 260 149 296"/>
+          <path class="petalo" pathLength="1" d="M150 196C122 160 120 100 150 36C180 100 178 160 150 196"/>
+          <path class="petalo" pathLength="1" d="M150 196C106 190 62 158 40 92C100 98 138 140 150 196"/>
+          <path class="petalo" pathLength="1" d="M150 196C194 190 238 158 260 92C200 98 162 140 150 196"/>
+          <path class="petalo bajo" pathLength="1" d="M150 196C118 214 72 222 30 196C76 162 122 168 150 196"/>
+          <path class="petalo bajo" pathLength="1" d="M150 196C182 214 228 222 270 196C224 162 178 168 150 196"/>
+          <path class="pistilo" pathLength="1" d="M150 190C142 160 132 136 116 118M150 190C151 152 150 128 150 104M150 190C158 160 168 136 184 118"/>
+        </svg>
+        <p class="rotulo" id="rotulo">Fin</p>
+        <div class="nota" id="nota">
+          <p>Peque, no sé editar la vida, así que edité esto. Si pudiera repetir alguna toma, las repetiría todas contigo. Te quiero.</p>
+          <p class="firma">El director, Tom</p>
+          <button type="button" id="otra-vez">Ver otra vez</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="musica" src="media/audio/apertura.mp3" preload="auto"></audio>
+
+  <noscript><p class="sin-js">Activa JavaScript para ver la película.</p></noscript>
+  <script src="js/guion.js"></script>
+  <script src="js/pelicula.js"></script>
+</body>
+</html>
